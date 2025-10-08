@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium IP Lookup Tool Design System - Professional SaaS Aesthetic */
+
+@layer base {
+  :root {
+    /* Dark theme base */
+    --background: 228 39% 7%;
+    --foreground: 210 40% 98%;
+
+    /* Glassmorphism cards */
+    --card: 228 39% 12%;
+    --card-foreground: 210 40% 98%;
+    --glass: 228 39% 12% / 0.8;
+    --glass-border: 210 40% 98% / 0.1;
+
+    /* Premium gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(251 91% 55%) 0%, hsl(310 85% 60%) 50%, hsl(233 84% 69%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(228 39% 12%) 0%, hsl(251 91% 25%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(310 85% 60% / 0.2) 0%, hsl(251 91% 55% / 0.2) 100%);
+
+    /* Primary colors - Modern blue/purple palette */
+    --primary: 251 91% 55%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 251 91% 70%;
+
+    /* Secondary - Deep purple */
+    --secondary: 251 91% 25%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Accent - Vibrant pink */
+    --accent: 310 85% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Muted tones */
+    --muted: 228 39% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Status colors */
+    --success: 142 71% 45%;
+    --warning: 45 93% 58%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Interactive elements */
+    --border: 228 39% 20%;
+    --input: 228 39% 12% / 0.8;
+    --ring: 251 91% 55%;
+
+    /* Popover */
+    --popover: 228 39% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Premium shadows */
+    --shadow-glass: 0 8px 32px hsl(228 39% 7% / 0.4);
+    --shadow-glow: 0 0 20px hsl(251 91% 55% / 0.3);
+    --shadow-elegant: 0 20px 40px hsl(228 39% 7% / 0.6);
+
+    /* Animation curves */
+    --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .light {
+    /* Light mode overrides if needed */
+    --background: 210 40% 98%;
+    --foreground: 228 39% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: var(--gradient-secondary);
+    background-attachment: fixed;
+  }
+
+  /* Premium glassmorphism utility classes */
+  .glass-card {
+    @apply bg-glass backdrop-blur-xl border border-glass-border shadow-glass;
+  }
+
+  .glass-input {
+    @apply bg-input backdrop-blur-xl border border-glass-border focus:ring-2 focus:ring-primary;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+}
+
+@layer components {
+  /* Shake animation for errors */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-20px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+    50% { box-shadow: 0 0 30px hsl(var(--primary) / 0.6); }
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s var(--ease-premium);
+  }
+
+  .animate-fade-out {
+    animation: fadeOut 0.4s var(--ease-premium);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .transition-premium {
+    transition: all 0.3s var(--ease-premium);
+  }
+
+  .transition-bounce {
+    transition: all 0.3s var(--ease-bounce);
+  }
+}
