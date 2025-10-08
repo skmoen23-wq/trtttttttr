@@ -19,7 +19,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
   const [isShaking, setIsShaking] = useState(false);
   const { toast } = useToast();
 
-  const CORRECT_USERNAME = "sk moen";
+  const CORRECT_USERNAME = "sk moen gg";
   const CORRECT_PASSWORD = "cpa team work";
   const MAX_ATTEMPTS = 3;
   const LOCK_DURATION = 30; // 30 seconds
